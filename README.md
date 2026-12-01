@@ -22,3 +22,9 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deployment
+
+See [docs/deployment-amplify.md](docs/deployment-amplify.md) for AWS Amplify
+Hosting setup, required Supabase environment variables, and database migration
+notes.
