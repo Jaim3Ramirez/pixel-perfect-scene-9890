@@ -52,3 +52,8 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Application architecture
+- Use TanStack Start file routes and Lovable Cloud rather than standalone Node/Express or Prisma because the hosting runtime is serverless and the project router is fixed.
+- Keep ERP demo operations in a root-scoped React context separate from presentation; never present demo data or in-memory transactions as persisted production records.
+- Keep money and order-state calculations in browser-safe domain helpers with focused unit tests so operational rules are independently verifiable.
