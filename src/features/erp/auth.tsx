@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import type { ReactElement } from 'react';
+import { useState, useEffect } from "react";
+import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 import { Flame, ArrowLeft, Eye, EyeOff, LogOut, Save } from "lucide-react";
 import { toast } from "sonner";
@@ -90,7 +90,9 @@ export function Auth(): ReactElement {
                   required
                   autoComplete="name"
                   value={name}
-                  onChange={(event) =>{  setName(event.target.value); }}
+                  onChange={(event) => {
+                    setName(event.target.value);
+                  }}
                 />
               </label>
             ) : null}
@@ -102,10 +104,12 @@ export function Auth(): ReactElement {
                 type="email"
                 autoComplete="email"
                 value={email}
-                onChange={(event) =>{  setEmail(event.target.value); }}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                }}
               />
             </label>
-            {mode !== "forgot" ? (
+            {mode === "forgot" ? null : (
               <label className="block text-xs font-semibold">
                 Contraseña
                 <div className="relative mt-2">
@@ -116,7 +120,9 @@ export function Auth(): ReactElement {
                     required
                     autoComplete={mode === "signup" ? "new-password" : "current-password"}
                     value={password}
-                    onChange={(event) =>{  setPassword(event.target.value); }}
+                    onChange={(event) => {
+                      setPassword(event.target.value);
+                    }}
                   />
                   <Button
                     variant="ghost"
@@ -124,13 +130,15 @@ export function Auth(): ReactElement {
                     className="absolute right-1 top-0.5"
                     type="button"
                     aria-label="Mostrar contraseña"
-                    onClick={() =>{  setShow(!show); }}
+                    onClick={() => {
+                      setShow(!show);
+                    }}
                   >
                     {show ? <EyeOff /> : <Eye />}
                   </Button>
                 </div>
               </label>
-            ) : null}
+            )}
             <Button className="w-full" disabled={busy}>
               {busy
                 ? "Un momento..."
@@ -145,7 +153,9 @@ export function Auth(): ReactElement {
                 className="w-full text-xs"
                 variant="link"
                 type="button"
-                onClick={() =>{  setMode("forgot"); }}
+                onClick={() => {
+                  setMode("forgot");
+                }}
               >
                 ¿Olvidaste tu contraseña?
               </Button>
@@ -217,7 +227,9 @@ export function ResetPassword(): ReactElement {
                 minLength={8}
                 required
                 value={password}
-                onChange={(event) =>{  setPassword(event.target.value); }}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                }}
               />
             </label>
             <Button className="w-full">Guardar contraseña</Button>
@@ -257,6 +269,7 @@ export function Settings(): ReactElement {
         if (data !== null) {
           setName(data.display_name);
         }
+        return null;
       });
   }, [user]);
   async function save(): Promise<void> {
@@ -308,7 +321,9 @@ export function Settings(): ReactElement {
               <input
                 className="form-input mt-2 mb-5"
                 value={name}
-                onChange={(event) =>{  setName(event.target.value); }}
+                onChange={(event) => {
+                  setName(event.target.value);
+                }}
               />
             </label>
             <p className="text-xs text-muted-foreground mb-5">{user.email}</p>
@@ -346,7 +361,9 @@ export function Settings(): ReactElement {
                   className="form-input mt-2 mb-4"
                   required
                   value={current}
-                  onChange={(event) =>{  setCurrent(event.target.value); }}
+                  onChange={(event) => {
+                    setCurrent(event.target.value);
+                  }}
                 />
               </label>
               <label className="text-xs">
@@ -357,7 +374,9 @@ export function Settings(): ReactElement {
                   className="form-input mt-2 mb-4"
                   required
                   value={password}
-                  onChange={(event) =>{  setPassword(event.target.value); }}
+                  onChange={(event) => {
+                    setPassword(event.target.value);
+                  }}
                 />
               </label>
               <Button>

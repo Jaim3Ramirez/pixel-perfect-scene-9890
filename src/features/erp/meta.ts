@@ -1,6 +1,9 @@
-export function pageHead(title: string): {
-  meta: Array<{ title: string } | { name: string; content: string } | { property: string; content: string }>;
-} {
+interface PageMetadata {
+  meta: Array<
+    { title: string } | { name: string; content: string } | { property: string; content: string }
+  >;
+}
+export function pageHead(title: string): PageMetadata {
   const name = `${title} · Brasa ERP`;
   const description = `${title}: operación y administración de tu restaurante con Brasa ERP.`;
   return {

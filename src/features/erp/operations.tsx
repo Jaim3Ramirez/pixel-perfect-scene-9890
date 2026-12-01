@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import type { ReactElement } from 'react';
+import { useState } from "react";
+import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Plus,
@@ -25,8 +25,8 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { products, orderTotal, money } from './data';
-import type { OrderItem, Order } from './data';
+import { products, orderTotal, money } from "./data";
+import type { OrderItem, Order } from "./data";
 import { productImages } from "./images";
 import { useERP } from "./store";
 import { Status } from "./dashboard";
@@ -118,7 +118,9 @@ export function POS(): ReactElement {
               aria-label="Buscar producto"
               placeholder="Buscar un producto..."
               value={search}
-              onChange={(event) =>{  setSearch(event.target.value); }}
+              onChange={(event) => {
+                setSearch(event.target.value);
+              }}
             />
           </div>
           <div className="flex gap-2 flex-wrap mb-5">
@@ -127,7 +129,9 @@ export function POS(): ReactElement {
                 key={value}
                 variant={category === value ? "default" : "outline"}
                 size="sm"
-                onClick={() =>{  setCategory(value); }}
+                onClick={() => {
+                  setCategory(value);
+                }}
               >
                 {value}
               </Button>
@@ -145,7 +149,9 @@ export function POS(): ReactElement {
                   key={product.id}
                   variant="outline"
                   className="menu-product"
-                  onClick={() =>{  add(product.id); }}
+                  onClick={() => {
+                    add(product.id);
+                  }}
                   aria-label={`Agregar ${product.name}`}
                 >
                   <img
@@ -170,7 +176,9 @@ export function POS(): ReactElement {
             className="form-input mb-4"
             aria-label="Mesa o tipo de servicio"
             value={table}
-            onChange={(event) =>{  setTable(event.target.value); }}
+            onChange={(event) => {
+              setTable(event.target.value);
+            }}
           >
             <option>Para llevar</option>
             {Array.from({ length: 20 }, (_, index) => (
@@ -196,7 +204,9 @@ export function POS(): ReactElement {
                       size="icon"
                       className="h-7 w-7"
                       aria-label={`Restar ${item.name}`}
-                      onClick={() =>{  quantity(item.productId, -1); }}
+                      onClick={() => {
+                        quantity(item.productId, -1);
+                      }}
                     >
                       <Minus />
                     </Button>
@@ -206,22 +216,24 @@ export function POS(): ReactElement {
                       size="icon"
                       className="h-7 w-7"
                       aria-label={`Sumar ${item.name}`}
-                      onClick={() =>{  quantity(item.productId, 1); }}
+                      onClick={() => {
+                        quantity(item.productId, 1);
+                      }}
                     >
                       <Plus />
                     </Button>
                   </div>
                   <input
                     value={item.note}
-                    onChange={(event) =>{ 
+                    onChange={(event) => {
                       setItems((previous) =>
                         previous.map((row) =>
                           row.productId === item.productId
                             ? { ...row, note: event.target.value }
                             : row,
                         ),
-                      ); }
-                    }
+                      );
+                    }}
                     aria-label={`Observaciones ${item.name}`}
                     placeholder="Observaciones / modificadores"
                     className="form-input mt-2 text-xs"
@@ -249,7 +261,9 @@ export function POS(): ReactElement {
             variant="ghost"
             className="w-full mt-2"
             disabled={items.length === 0}
-            onClick={() =>{  setItems([]); }}
+            onClick={() => {
+              setItems([]);
+            }}
           >
             <Trash2 />
             Vaciar comanda
@@ -283,7 +297,9 @@ export function Orders(): ReactElement {
             variant={filter === value ? "default" : "outline"}
             key={value}
             size="sm"
-            onClick={() =>{  setFilter(value); }}
+            onClick={() => {
+              setFilter(value);
+            }}
           >
             {value}
           </Button>
@@ -320,7 +336,13 @@ export function Orders(): ReactElement {
                     </span>
                   </td>
                   <td>
-                    <Button variant="ghost" size="sm" onClick={() =>{  setSelected(order); }}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setSelected(order);
+                      }}
+                    >
                       Detalle
                       <ArrowRight />
                     </Button>
@@ -492,7 +514,9 @@ export function Dining(): ReactElement {
             <Button
               key={value}
               variant={zone === value ? "default" : "outline"}
-              onClick={() =>{  setZone(value); }}
+              onClick={() => {
+                setZone(value);
+              }}
             >
               {value}
             </Button>
@@ -519,7 +543,9 @@ export function Dining(): ReactElement {
               key={number}
               variant="outline"
               className="restaurant-table"
-              onClick={() =>{  setSelected(number); }}
+              onClick={() => {
+                setSelected(number);
+              }}
             >
               <div className="flex justify-between w-full">
                 <Armchair
@@ -527,9 +553,9 @@ export function Dining(): ReactElement {
                   className={order === undefined ? "text-success" : "text-primary"}
                 />
                 <span
-                  className={`badge badge-${order === undefined ? isReserved ? "info" : "success" : "brand"}`}
+                  className={`badge badge-${order === undefined ? (isReserved ? "info" : "success") : "brand"}`}
                 >
-                  {order === undefined ? isReserved ? "Reservada" : "Libre" : "Ocupada"}
+                  {order === undefined ? (isReserved ? "Reservada" : "Libre") : "Ocupada"}
                 </span>
               </div>
               <strong className="text-lg mt-2">Mesa {String(number).padStart(2, "0")}</strong>
@@ -563,7 +589,12 @@ export function Dining(): ReactElement {
             <DialogDescription>{zone}</DialogDescription>
           </DialogHeader>
           <Button asChild>
-            <Link to="/pos" onClick={() =>{  setSelected(null); }}>
+            <Link
+              to="/pos"
+              onClick={() => {
+                setSelected(null);
+              }}
+            >
               <Plus />
               Crear comanda
             </Link>
@@ -674,7 +705,12 @@ export function Cash(): ReactElement {
                   </td>
                   <td className="font-semibold">{money(orderTotal(order.items))}</td>
                   <td>
-                    <Button size="sm" onClick={() =>{  setSelected(order); }}>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        setSelected(order);
+                      }}
+                    >
                       <CreditCard />
                       Cobrar
                     </Button>
@@ -705,7 +741,9 @@ export function Cash(): ReactElement {
               <Button
                 variant={method === value ? "default" : "outline"}
                 key={value}
-                onClick={() =>{  setMethod(value); }}
+                onClick={() => {
+                  setMethod(value);
+                }}
               >
                 {value === "Efectivo" ? <Banknote /> : <CreditCard />}
                 {value}
@@ -721,7 +759,9 @@ export function Cash(): ReactElement {
                 type="number"
                 min={total}
                 value={received}
-                onChange={(event) =>{  setReceived(event.target.value); }}
+                onChange={(event) => {
+                  setReceived(event.target.value);
+                }}
               />
               <span className="block mt-3">
                 Cambio: {money(Math.max(0, Number(received) - total))}
@@ -752,7 +792,9 @@ export function Inventory(): ReactElement {
         placeholder="Buscar producto..."
         aria-label="Buscar en inventario"
         value={search}
-        onChange={(event) =>{  setSearch(event.target.value); }}
+        onChange={(event) => {
+          setSearch(event.target.value);
+        }}
       />
       <div className="panel overflow-x-auto">
         <table className="data-table">
@@ -804,7 +846,9 @@ export function DigitalMenu(): ReactElement {
           <Button
             key={value}
             variant={category === value ? "default" : "outline"}
-            onClick={() =>{  setCategory(value); }}
+            onClick={() => {
+              setCategory(value);
+            }}
           >
             {value}
           </Button>
@@ -907,7 +951,9 @@ export function Customers(): ReactElement {
         placeholder="Buscar cliente..."
         aria-label="Buscar cliente"
         value={search}
-        onChange={(event) =>{  setSearch(event.target.value); }}
+        onChange={(event) => {
+          setSearch(event.target.value);
+        }}
       />
       <div className="panel p-12 text-center">
         <Users size={36} className="mx-auto text-muted-foreground mb-4" />

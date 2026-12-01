@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useState } from 'react';
-import type { ReactNode, ReactElement } from 'react';
+import { useState } from "react";
+import type { ReactNode, ReactElement } from "react";
 import {
   Flame,
   LayoutDashboard,
@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useERP } from "./store";
-import type { LucideIcon } from 'lucide-react';
+import type { LucideIcon } from "lucide-react";
 type ModulePath =
   | "/"
   | "/comedor"
@@ -73,7 +73,13 @@ export function Shell({ children }: { children: ReactNode }): ReactElement {
   return (
     <>
       <aside className={`app-sidebar ${open ? "open" : ""}`}>
-        <Link to="/" className="brand" onClick={() =>{  setOpen(false); }}>
+        <Link
+          to="/"
+          className="brand"
+          onClick={() => {
+            setOpen(false);
+          }}
+        >
           <div className="brand-mark">
             <Flame size={24} />
           </div>
@@ -92,7 +98,9 @@ export function Shell({ children }: { children: ReactNode }): ReactElement {
                 key={item.path}
                 to={item.path}
                 className={`nav-item ${location.pathname === item.path ? "active" : ""}`}
-                onClick={() =>{  setOpen(false); }}
+                onClick={() => {
+                  setOpen(false);
+                }}
               >
                 <item.icon />
                 {item.label}
@@ -134,7 +142,9 @@ export function Shell({ children }: { children: ReactNode }): ReactElement {
               variant="ghost"
               size="icon"
               aria-label="Abrir navegación"
-              onClick={() =>{  setOpen(!open); }}
+              onClick={() => {
+                setOpen(!open);
+              }}
             >
               <Menu />
             </Button>
@@ -142,7 +152,9 @@ export function Shell({ children }: { children: ReactNode }): ReactElement {
             <select
               aria-label="Sucursal"
               value={branch}
-              onChange={(event) =>{  setBranch(event.target.value); }}
+              onChange={(event) => {
+                setBranch(event.target.value);
+              }}
               className="bg-transparent text-xs font-semibold outline-none max-w-40"
             >
               <option>Sucursal Centro</option>
@@ -162,7 +174,9 @@ export function Shell({ children }: { children: ReactNode }): ReactElement {
                 variant="ghost"
                 size="icon"
                 aria-label="Notificaciones"
-                onClick={() =>{  setNotifications(!notifications); }}
+                onClick={() => {
+                  setNotifications(!notifications);
+                }}
               >
                 <Bell />
               </Button>

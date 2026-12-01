@@ -1,11 +1,11 @@
-import { createContext, useContext, useState, useEffect } from 'react';
-import type { ReactNode, ReactElement } from 'react';
+import { createContext, useContext, useState, useEffect } from "react";
+import type { ReactNode, ReactElement } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
-import type { User } from '@supabase/supabase-js';
+import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { initialOrders, nextStatus } from './data';
-import type { Order, OrderItem } from './data';
+import { initialOrders, nextStatus } from "./data";
+import type { Order, OrderItem } from "./data";
 const itemSchema = z.array(
   z.object({
     productId: z.number(),
@@ -43,8 +43,11 @@ export function ERPProvider({ children }: { children: ReactNode }): ReactElement
     void supabase.auth.getUser().then(({ data }) => {
       setUser(data.user);
       setAuthReady(true);
+      return null;
     });
-    return () =>{  listener.subscription.unsubscribe(); };
+    return () => {
+      listener.subscription.unsubscribe();
+    };
   }, [queryClient]);
   const branchQuery = useQuery({
     queryKey: ["erp-branch", user?.id],
@@ -93,7 +96,7 @@ export function ERPProvider({ children }: { children: ReactNode }): ReactElement
   });
   useEffect(() => {
     if (branchId === null) {
-      return;
+      return () => {};
     }
     let timer: ReturnType<typeof setTimeout> | undefined;
     const channel = supabase

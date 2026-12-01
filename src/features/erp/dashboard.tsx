@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import type { ReactElement } from 'react';
+import { useState } from "react";
+import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   AreaChart,
@@ -31,8 +31,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useERP } from "./store";
-import { money, orderTotal, products, sales } from './data';
-import type { OrderStatus } from './data';
+import { money, orderTotal, products, sales } from "./data";
+import type { OrderStatus } from "./data";
 import { productImages } from "./images";
 export function Status({ status }: { status: OrderStatus }): ReactElement {
   const variant =
@@ -111,7 +111,9 @@ export function Dashboard(): ReactElement {
           <Button
             variant="outline"
             className="hidden sm:inline-flex text-xs"
-            onClick={() =>{  setPeriod(period === "Hoy" ? "Esta semana" : "Hoy"); }}
+            onClick={() => {
+              setPeriod(period === "Hoy" ? "Esta semana" : "Hoy");
+            }}
           >
             <CalendarDays />
             {period}, 1 dic 2026
@@ -167,7 +169,9 @@ export function Dashboard(): ReactElement {
                   size="sm"
                   variant={tab === value ? "outline" : "ghost"}
                   className="h-7 text-[10px] px-3"
-                  onClick={() =>{  setTab(value); }}
+                  onClick={() => {
+                    setTab(value);
+                  }}
                 >
                   {value}
                 </Button>
@@ -227,6 +231,7 @@ export function Dashboard(): ReactElement {
                   labelStyle={{ color: "var(--foreground)" }}
                 />
                 <Area
+                  isAnimationActive={false}
                   type="monotone"
                   dataKey="yesterday"
                   stroke="var(--border)"
@@ -235,6 +240,7 @@ export function Dashboard(): ReactElement {
                   fill="transparent"
                 />
                 <Area
+                  isAnimationActive={false}
                   type="monotone"
                   dataKey="today"
                   stroke="var(--primary)"
@@ -461,12 +467,12 @@ export function Dashboard(): ReactElement {
       <Button
         variant="ghost"
         className="hidden"
-        onClick={() =>{ 
+        onClick={() => {
           exportOrders(
             "Comanda,Total\n" +
               orders.map((order) => `${order.id},${orderTotal(order.items)}`).join("\n"),
-          ); }
-        }
+          );
+        }}
       >
         <Download />
         Exportar

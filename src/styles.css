@@ -478,6 +478,9 @@
     padding: 0 16px;
     height: 62px;
   }
+  .topbar > div { gap: 8px; }
+  .topbar .badge { display: none; }
+  .topbar select { max-width: 140px; }
   .workspace {
     padding: 20px 16px;
   }
@@ -495,6 +498,7 @@
   }
   .page-footer {
     font-size: 9px;
+    flex-wrap: wrap;
   }
   .floor {
     padding: 16px;
